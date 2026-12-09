@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Школа «Перспектива» — официальный сайт</title>
+<meta name="description" content="Школа «Перспектива»: сильная подготовка, тёплая атмосфера, кружки и секции. Калининград, ул. Примерная, 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2733;
+    --muted:#5d6b7a;
+    --accent:#2f6fed;
+    --accent-dark:#1e4fc4;
+    --bg:#f7f9fc;
+    --card:#ffffff;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ---------- шапка ---------- */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e7ecf2}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:var(--ink)}
+  .logo span{display:inline-flex;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7b5cff);color:#fff;align-items:center;justify-content:center;font-size:18px}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}
+  nav a:hover{color:var(--accent)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px}
+
+  /* ---------- герой ---------- */
+  .hero{padding:90px 0 80px;background:linear-gradient(160deg,#eef4ff 0%,#f7f9fc 60%)}
+  .hero .kicker{display:inline-block;background:#e6efff;color:var(--accent-dark);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:18px;letter-spacing:.3px}
+  .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.12;font-weight:800;max-width:760px;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:18px 0 30px;max-width:560px;color:var(--muted);font-size:18px}
+  .btn{display:inline-block;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;transition:.2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{color:var(--accent-dark);border:1.5px solid #cddcf9;margin-left:12px}
+  .btn-ghost:hover{background:#eef4ff}
+
+  /* ---------- цифры ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-30px}
+  .stat{background:var(--card);border-radius:var(--radius);padding:24px;text-align:center;box-shadow:0 6px 24px rgba(28,39,51,.06)}
+  .stat b{display:block;font-size:32px;color:var(--accent)}
+  .stat small{color:var(--muted)}
+
+  /* ---------- секции ---------- */
+  section{padding:70px 0}
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.4px;margin-bottom:12px}
+  .sub{color:var(--muted);max-width:600px;margin-bottom:36px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:0 4px 18px rgba(28,39,51,.05);transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(28,39,51,.1)}
+  .card .ico{font-size:28px;margin-bottom:12px;display:block}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* ---------- учителя ---------- */
+  .teachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .teacher{background:var(--card);border-radius:var(--radius);padding:26px;text-align:center;box-shadow:0 4px 18px rgba(28,39,51,.05)}
+  .avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff}
+  .teacher b{display:block;font-size:17px}
+  .teacher small{color:var(--muted)}
+
+  /* ---------- приём ---------- */
+  .cta{background:linear-gradient(135deg,var(--accent),#7b5cff);color:#fff;border-radius:24px;padding:48px 40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .cta h2{color:#fff;margin-bottom:6px}
+  .cta p{opacity:.85;max-width:480px}
+  .cta .btn{background:#fff;color:var(--accent-dark)}
+  .cta .btn:hover{background:#eaf0ff}
+
+  /* ---------- контакты ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  .contact-list{list-style:none;display:grid;gap:16px}
+  .contact-list li{display:flex;gap:12px;align-items:flex-start}
+  .contact-list .ico{font-size:20px}
+  .contact-list a{color:var(--accent);text-decoration:none;font-weight:600}
+  .map{border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 18px rgba(28,39,51,.08);min-height:320px}
+  .map iframe{width:100%;height:100%;min-height:320px;border:0}
+
+  /* ---------- подвал ---------- */
+  footer{background:var(--ink);color:#aeb9c4;padding:36px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  footer a{color:#cfd9e3;text-decoration:none}
+
+  @media(max-width:820px){
+    nav ul{display:none}
+    .burger{display:flex}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .hero{padding:60px 0 50px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span>П</span>Школа «Перспектива»</a>
+    <nav>
+      <ul>
+        <li><a href="#about">О школе</a></li>
+        <li><a href="#programs">Направления</a></li>
+        <li><a href="#teachers">Учителя</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">Приём в 1 класс — открыт до 1 июня</span>
+    <h1>Школа, где детям <em>интересно учиться</em>, а родителям спокойно</h1>
+    <p>Гуманитарный, физико-математический и IT-профили, 20 кружков и секций, классы до 24 человек и учителя, которые знают каждого ребёнка по имени.</p>
+    <a class="btn btn-primary" href="#contacts">Записаться на экскурсию</a>
+    <a class="btn btn-ghost" href="#programs">Наши направления</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>1987</b><small>год основания</small></div>
+    <div class="stat"><b>640</b><small>учеников</small></div>
+    <div class="stat"><b>94%</b><small>поступают в вузы</small></div>
+    <div class="stat"><b>20+</b><small>кружков и секций</small></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>О школе</h2>
+    <p class="sub">Мы работаем с 1987 года и за это время выпустили больше пяти тысяч учеников. В школе три корпуса, актовый зал, спорткомплекс и собственная обсерватория на крыше — любимое место уроков астрономии.</p>
+    <div class="cards">
+      <div class="card"><span class="ico">🎯</span><h3>Профильные классы</h3><p>С 8 класса — физмат, IT, гуманитарный и медико-биологический профили.</p></div>
+      <div class="card"><span class="ico">🧑‍🏫</span><h3>Малые классы</h3><p>До 24 человек в классе — учитель успевает работать с каждым.</p></div>
+      <div class="card"><span class="ico">🏅</span><h3>Олимпиады</h3><p>Ежегодно 30+ призёров регионального этапа Всероссийской олимпиады.</p></div>
+      <div class="card"><span class="ico">🎨</span><h3>Среда после уроков</h3><p>Робототехника, театральная студия, шахматы, плавание и школьный оркестр.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="programs" style="background:#fff">
+  <div class="wrap">
+    <h2>Направления подготовки</h2>
+    <p class="sub">Каждый профиль ведут учителя высшей категории, а программу дополняют практики и партнёрские проекты.</p>
+    <div class="cards">
+      <div class="card"><span class="ico">📐</span><h3>Физико-математический</h3><p>Углублённые математика и физика, проектная работа с политехом.</p></div>
+      <div class="card"><span class="ico">💻</span><h3>IT-профиль</h3><p>Python с 8 класса, олимпиадное программирование, стажировки в IT-компаниях города.</p></div>
+      <div class="card"><span class="ico">📚</span><h3>Гуманитарный</h3><p>Литература, история, два иностранных языка, дебатный клуб и школьная медиа.</p></div>
+      <div class="card"><span class="ico">🧬</span><h3>Медико-биологический</h3><p>Лабораторные практикумы и сотрудничество с медицинским колледжем.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="teachers">
+  <div class="wrap">
+    <h2>Наши учителя</h2>
+    <p class="sub">Команда из 54 педагогов, из них 19 — с учёной степенью и званием «Учитель года».</p>
+    <div class="teachers">
+      <div class="teacher"><div class="avatar" style="background:#2f6fed">ЕК</div><b>Елена Ковалёва</b><small>Математика, стаж 21 год</small></div>
+      <div class="teacher"><div class="avatar" style="background:#7b5cff">ДМ</div><b>Дмитрий Морозов</b><small>Информатика, наставник олимпиадников</small></div>
+      <div class="teacher"><div class="avatar" style="background:#e5584f">АС</div><b>Анна Смирнова</b><small>Русский язык и литература</small></div>
+      <div class="teacher"><div class="avatar" style="background:#159a80">ПК</div><b>Павел Кравцов</b><small>Физика, к.ф.-м. наук</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Приходите знакомиться</h2>
+        <p>Проводим экскурсии по школе каждый вторник и субботу. Покажем классы, ответим на вопросы и познакомим с учителями.</p>
+      </div>
+      <a class="btn" href="tel:+74012000000">Записаться: 8 (401) 200-00-00</a>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" style="background:#fff">
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <p class="sub">Мы в центре Калининграда, в пяти минутах от остановки «Победы».</p>
+    <div class="contact-grid">
+      <ul class="contact-list">
+        <li><span class="ico">📍</span><span>г. Калининград, ул. Примерная, 1</span></li>
+        <li><span class="ico">📞</span><span><a href="tel:+74012000000">8 (401) 200-00-00</a> — приёмная</span></li>
+        <li><span class="ico">✉️</span><span><a href="mailto:info@perspektiva-school.ru">info@perspektiva-school.ru</a></span></li>
+        <li><span class="ico">🕘</span><span>Пн–пт: 8:00–18:00, сб: 9:00–14:00</span></li>
+      </ul>
+      <div class="map">
+        <iframe title="Карта" src="https://yandex.ru/map-widget/v1/?ll=20.510%2C54.710&z=14&pt=20.510,54.710,pm2rdm" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Школа «Перспектива»</span>
+    <span><a href="mailto:info@perspektiva-school.ru">info@perspektiva-school.ru</a> · <a href="tel:+74012000000">8 (401) 200-00-00</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
